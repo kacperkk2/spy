@@ -26,6 +26,8 @@ The committed `docs/` folder is the deployed site, served under `/spy/` (`docs/i
 npx ng build --output-path docs --base-href /spy/ && cp docs/index.html docs/404.html
 ```
 
+**Git Bash on Windows:** prefix the build with `MSYS_NO_PATHCONV=1` — otherwise MSYS rewrites `/spy/` into a Windows path (`<base href="C:/Program Files/Git/spy/">`) and the deployed app shows a blank grey screen. PowerShell/cmd are not affected. After building, check `grep '<base' docs/index.html` shows `/spy/`.
+
 Note `ng build --output-path docs` wipes the folder first, so `docs/icon.png` comes from the `src/icon.png` asset. `CONFIG.URL_ROOT` (`/spy`) in `app.properties.ts` must match the base href, since room share links are built from it.
 
 **API URL** — `environment.apiUrl` (`src/environments/environment.ts` for dev, `environment.prod.ts` for prod, swapped by `fileReplacements`). Prod must be the public HTTPS URL of the API (different domain → backend needs CORS for the Pages origin).
