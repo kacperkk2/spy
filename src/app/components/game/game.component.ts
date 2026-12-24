@@ -94,6 +94,11 @@ export class GameComponent implements OnInit {
     return this.settings.spies.includes(player);
   }
 
+  /** Każdy gracz był szpiegiem — w podsumowaniu nie pokazujemy hasła. */
+  get allSpies(): boolean {
+    return this.playerIds.length > 0 && this.playerIds.every(p => this.isSpy(p));
+  }
+
   confirmEndRound() {
     this.dialog.open<ConfirmDialog, ConfirmDialogData, boolean>(ConfirmDialog, {
       data: { title: 'Zakończyć rundę?', message: 'Wszyscy zobaczą hasło i szpiegów.', confirmLabel: 'Zakończ' },

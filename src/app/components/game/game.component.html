@@ -76,8 +76,11 @@
         </div>
 
         <div class="round" fxLayout="column" fxLayoutAlign="start center" fxLayoutGap="8px">
-            <span class="reveal-phrase primary"> {{ settings.phrase }} </span>
-            <span *ngIf="settings.category" class="reveal-category grey"> {{ settings.category }} </span>
+            <span *ngIf="allSpies" class="reveal-phrase primary"> Każdy był szpiegiem! </span>
+            <ng-container *ngIf="!allSpies">
+                <span class="reveal-phrase primary"> {{ settings.phrase }} </span>
+                <span *ngIf="settings.category" class="reveal-category grey"> {{ settings.category }} </span>
+            </ng-container>
         </div>
     </div>
 

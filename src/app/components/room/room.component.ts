@@ -146,6 +146,13 @@ export class RoomComponent implements OnInit, OnDestroy {
     return this.state?.status === 'REVEALED' && !!this.reveal?.spyPlayerIds.includes(playerId);
   }
 
+  /** Każdy gracz w pokoju był szpiegiem — w podsumowaniu nie pokazujemy hasła. */
+  get allSpies(): boolean {
+    const spies = this.reveal?.spyPlayerIds ?? [];
+    const players = this.state?.players ?? [];
+    return players.length > 0 && players.every(p => spies.includes(p.id));
+  }
+
   private nickOf(playerId: string | null): string | null {
     if (!playerId) {
       return null;

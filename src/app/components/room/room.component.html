@@ -106,7 +106,8 @@
         <div *ngIf="view === 'room' && state?.status === 'REVEALED'" class="round"
              fxLayout="column" fxLayoutAlign="start center" fxLayoutGap="8px">
             <span *ngIf="!reveal" class="grey"> Wczytywanie wyniku… </span>
-            <ng-container *ngIf="reveal">
+            <span *ngIf="reveal && allSpies" class="reveal-phrase primary"> Każdy był szpiegiem! </span>
+            <ng-container *ngIf="reveal && !allSpies">
                 <span class="reveal-phrase primary"> {{ reveal.phrase }} </span>
                 <span class="reveal-category grey"> {{ reveal.category }} </span>
             </ng-container>
